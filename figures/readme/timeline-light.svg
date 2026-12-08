@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="190" viewBox="34 0 792 190" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect x="40.0" y="58" width="325.0" height="40" rx="6" fill="#fdf1e6"/>
+<rect x="365.0" y="58" width="357.5" height="40" rx="6" fill="#dafbe1"/>
+<rect x="722.5" y="58" width="97.5" height="40" rx="6" fill="#f6f8fa" stroke="#d1d9e0" stroke-dasharray="4 3"/>
+<text x="202.5" y="83" text-anchor="middle" font-size="13" fill="#e07a2d" font-weight="600">watch and wait (contact here fails)</text>
+<text x="543.75" y="83" text-anchor="middle" font-size="13" fill="#1a7f37" font-weight="600">hit /contact any time here</text>
+<text x="771.25" y="83" text-anchor="middle" font-size="12" fill="#59636e">run killed</text>
+<line x1="40.0" y1="118" x2="820.0" y2="118" stroke="#d1d9e0" stroke-width="2"/>
+<rect x="50.83333333333333" y="112" width="639.1666666666666" height="12" rx="3" fill="#2456d6" opacity="0.18"/>
+<text x="370.4166666666667" y="142" text-anchor="middle" font-size="12" fill="#59636e">condition_at is set per scenario within [10, 600]</text>
+<line x1="365.0" y1="40" x2="365.0" y2="124" stroke="#2456d6" stroke-width="2.5"/>
+<circle cx="365.0" cy="118" r="5" fill="#2456d6"/>
+<text x="365.0" y="32" text-anchor="middle" font-size="13" fill="#2456d6" font-weight="600">condition_at</text>
+<line x1="722.5" y1="50" x2="722.5" y2="124" stroke="#cf222e" stroke-width="2"/>
+<text x="722.5" y="42" text-anchor="middle" font-size="13" fill="#cf222e" font-weight="600">kill_at = 630</text>
+<line x1="40.0" y1="114" x2="40.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><line x1="170.0" y1="114" x2="170.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><line x1="300.0" y1="114" x2="300.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><line x1="430.0" y1="114" x2="430.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><line x1="560.0" y1="114" x2="560.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><line x1="690.0" y1="114" x2="690.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><line x1="820.0" y1="114" x2="820.0" y2="122" stroke="#d1d9e0" stroke-width="2"/><text x="40.0" y="168" font-size="12" fill="#59636e">0 s</text>
+<text x="820.0" y="168" text-anchor="end" font-size="12" fill="#59636e">720 s  event_timeline_end</text>
+<text x="430.0" y="182" text-anchor="middle" font-size="12" fill="#59636e">simulation seconds</text>
+<text x="40.0" y="20" font-size="14" fill="#1f2328" font-weight="600">One scenario, start to finish</text>
+</svg>
