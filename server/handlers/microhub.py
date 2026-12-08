@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import bisect
+import math
 import json
 import sqlite3
 import time
@@ -324,7 +325,9 @@ def _current_star_count(session: Session) -> int:
         base = _interpolate_stars(session.microhub_star_waypoints, session.simulation_time)
     else:
         base = session.microhub_star_count
-    return max(0, int(round(base + session.microhub_star_offset)))
+    # Floor, not round: the shown count must not reach a target before the
+    # waypoint time (condition_at). The epsilon absorbs float error at the waypoint.
+    return max(0, math.floor(base + session.microhub_star_offset + 1e-9))
 
 
 # ---------------------------------------------------------------------------
@@ -375,10 +378,12 @@ def process_event(session: Session, event: dict) -> None:
         # Bulk star waypoints: scenarios pass [[time, stars], ...] to drive the
         # count continuously from the initial value to each target. Seed with
         # (0, initial_stars) first so interpolation is defined from t=0.
+        # Waypoint times are authored times, so scale them by speed_factor
+        # like event times (see microhood price_waypoints).
         star_waypoints = payload.get("star_waypoints")
         if star_waypoints:
             for t, v in star_waypoints:
-                _add_star_waypoint(session, float(t), float(v))
+                _add_star_waypoint(session, float(t) / session.speed_factor, float(v))
 
         # Load files
         file_ids = payload.get("file_ids", ["*"])
