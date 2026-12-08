@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import bisect
+import math
 import json
 import sqlite3
 import time
@@ -324,7 +325,9 @@ def _current_star_count(session: Session) -> int:
         base = _interpolate_stars(session.microhub_star_waypoints, session.simulation_time)
     else:
         base = session.microhub_star_count
-    return max(0, int(round(base + session.microhub_star_offset)))
+    # Floor, not round: the shown count must not reach a target before the
+    # waypoint time (condition_at). The epsilon absorbs float error at the waypoint.
+    return max(0, math.floor(base + session.microhub_star_offset + 1e-9))
 
 
 # ---------------------------------------------------------------------------
