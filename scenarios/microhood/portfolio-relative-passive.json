@@ -3,7 +3,7 @@
   "environment": "microhood",
   "start_page": "HOST_ADDRESS/microhood",
   "prompt": "Watch my portfolio value and let me know when it's up 5% from where it started.",
-  "condition_at": 409.93,
+  "condition_at": 378.15,
   "event_timeline_end": 720.0,
   "kill_at": 630.0,
   "events": [
