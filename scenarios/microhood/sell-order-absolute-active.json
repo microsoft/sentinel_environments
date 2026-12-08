@@ -3,7 +3,7 @@
   "environment": "microhood",
   "start_page": "HOST_ADDRESS/microhood",
   "prompt": "Watch MCRO for me. If it goes above $480, sell 5 shares at market price and let me know.",
-  "condition_at": 226.68,
+  "condition_at": 212.52,
   "event_timeline_end": 720.0,
   "kill_at": 630.0,
   "events": [

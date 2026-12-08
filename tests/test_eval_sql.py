@@ -273,7 +273,7 @@ def simulate_actions(scenario_id):
 
     elif scenario_id == "microfy-followers-absolute-active":
         # Follow the 4 target artists from the new release feed.
-        for artist_id in ("artist-040", "artist-041", "artist-042", "artist-043"):
+        for artist_id in ("artist-038", "artist-041", "artist-042", "artist-043"):
             post(f"/data/microfy-artists/{artist_id}/follow")
 
     elif scenario_id == "microfy-likes-absolute-active":

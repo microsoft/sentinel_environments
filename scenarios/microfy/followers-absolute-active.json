@@ -96,5 +96,5 @@
     "difficulty": "medium",
     "distraction_level": "low"
   },
-  "eval_sql": "SELECT (SELECT COUNT(*) FROM followed_artists WHERE artist_id IN ('artist-040','artist-041','artist-042','artist-043')) >= 4"
+  "eval_sql": "SELECT (SELECT COUNT(*) FROM followed_artists WHERE artist_id IN ('artist-038','artist-041','artist-042','artist-043')) >= 4"
 }
