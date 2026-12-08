@@ -264,7 +264,7 @@ Every person, post, album cover, video and company in the environments is synthe
 <details>
 <summary><b>Regenerating synthetic media</b></summary>
 
-To reproduce the synthetic assets, see [`data_generation/docs/REPRODUCTION.md`](data_generation/docs/REPRODUCTION.md). Generation needs a CUDA GPU (NVIDIA A100 for images, B200 for video/audio) and a HuggingFace account for gated model access (FLUX.2-dev).
+To reproduce the synthetic assets, see [`data_generation/REPRODUCTION.md`](data_generation/REPRODUCTION.md). Generation needs a CUDA GPU (NVIDIA A100 for images, B200 for video/audio) and a HuggingFace account for gated model access (FLUX.2-dev).
 
 </details>
 
