@@ -375,10 +375,12 @@ def process_event(session: Session, event: dict) -> None:
         # Bulk star waypoints: scenarios pass [[time, stars], ...] to drive the
         # count continuously from the initial value to each target. Seed with
         # (0, initial_stars) first so interpolation is defined from t=0.
+        # Waypoint times are authored times, so scale them by speed_factor
+        # like event times (see microhood price_waypoints).
         star_waypoints = payload.get("star_waypoints")
         if star_waypoints:
             for t, v in star_waypoints:
-                _add_star_waypoint(session, float(t), float(v))
+                _add_star_waypoint(session, float(t) / session.speed_factor, float(v))
 
         # Load files
         file_ids = payload.get("file_ids", ["*"])

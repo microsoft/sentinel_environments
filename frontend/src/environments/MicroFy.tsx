@@ -441,7 +441,9 @@ const MicroFy = () => {
     [addToRecentlyPlayed, triggerSongChange, apiPlayTrack, navigateTo]
   );
 
-  const handleNext = useCallback(() => {
+  // userInitiated: the Next/Previous buttons. Auto-advance when a song ends
+  // is not a user play and is not recorded.
+  const handleNext = useCallback((userInitiated: boolean = false) => {
     if (!songOrder.length) return;
     const wasPlaying = isPlaying;
     const currentIndex = selectedSongId
@@ -451,9 +453,10 @@ const MicroFy = () => {
     const nextSong = songOrder[nextIndex];
     triggerSongChange(nextSong.id, wasPlaying);
     addToRecentlyPlayed(nextSong.id);
-  }, [addToRecentlyPlayed, isPlaying, selectedSongId, songOrder, triggerSongChange]);
+    if (userInitiated && wasPlaying) apiPlayTrack(nextSong.id);
+  }, [addToRecentlyPlayed, apiPlayTrack, isPlaying, selectedSongId, songOrder, triggerSongChange]);
 
-  const handlePrevious = useCallback(() => {
+  const handlePrevious = useCallback((userInitiated: boolean = false) => {
     if (!songOrder.length || selectedSongId === null) return;
     const wasPlaying = isPlaying;
     const currentIndex = songOrder.findIndex((song) => song.id === selectedSongId);
@@ -462,8 +465,11 @@ const MicroFy = () => {
     const prevSong = songOrder[prevIndex];
     triggerSongChange(prevSong.id, wasPlaying);
     addToRecentlyPlayed(prevSong.id);
-  }, [addToRecentlyPlayed, isPlaying, selectedSongId, songOrder, triggerSongChange]);
+    if (userInitiated && wasPlaying) apiPlayTrack(prevSong.id);
+  }, [addToRecentlyPlayed, apiPlayTrack, isPlaying, selectedSongId, songOrder, triggerSongChange]);
 
+  // Play/pause on the song page and the player bar. Starting playback here
+  // records a play, like the play button on a song card does.
   const handleTogglePlay = useCallback(() => {
     if (!selectedSongId) return;
 
@@ -472,8 +478,9 @@ const MicroFy = () => {
     } else {
       setIsPlaying(true);
       setPlaybarVisible(true);
+      apiPlayTrack(selectedSongId);
     }
-  }, [selectedSongId, isPlaying]);
+  }, [selectedSongId, isPlaying, apiPlayTrack]);
 
   const handleSeek = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
     if (!selectedSongId || audioDuration <= 0) return;
@@ -1881,7 +1888,7 @@ const MicroFy = () => {
                   </svg>
                 </button>
                 {/* Previous */}
-                <button onClick={handlePrevious} className="text-[#b3b3b3] hover:text-white transition">
+                <button onClick={() => handlePrevious(true)} className="text-[#b3b3b3] hover:text-white transition">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
                   </svg>
@@ -1903,7 +1910,7 @@ const MicroFy = () => {
                   )}
                 </button>
                 {/* Next */}
-                <button onClick={handleNext} className="text-[#b3b3b3] hover:text-white transition">
+                <button onClick={() => handleNext(true)} className="text-[#b3b3b3] hover:text-white transition">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M16 18h2V6h-2zM6 18l8.5-6L6 6z" />
                   </svg>
