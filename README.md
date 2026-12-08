@@ -70,28 +70,9 @@ Open `http://localhost:5173` to use the environments by hand. The frontend proxi
 
 Every environment is a working replica of a familiar kind of website, filled with synthetic people, posts and media.
 
-<details>
-<summary><b>See all 10 environments</b></summary>
-<br>
-
-<table>
-  <tr>
-    <td align="center" width="20%"><img src="figures/readme/environments/micromail.jpg" width="160" alt="MicroMail screenshot"><br><b>MicroMail</b><br><sub>Email</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microchat.jpg" width="160" alt="MicroChat screenshot"><br><b>MicroChat</b><br><sub>Team messaging</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microdin.jpg" width="160" alt="MicroDin screenshot"><br><b>MicroDin</b><br><sub>Professional network</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microhub.jpg" width="160" alt="MicroHub screenshot"><br><b>MicroHub</b><br><sub>Code hosting</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microhood.jpg" width="160" alt="MicroHood screenshot"><br><b>MicroHood</b><br><sub>Stock trading</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="20%"><img src="figures/readme/environments/microgram.jpg" width="160" alt="MicroGram screenshot"><br><b>MicroGram</b><br><sub>Photo sharing</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microtube.jpg" width="160" alt="MicroTube screenshot"><br><b>MicroTube</b><br><sub>Video platform</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microfy.jpg" width="160" alt="MicroFy screenshot"><br><b>MicroFy</b><br><sub>Music streaming</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microlendar.jpg" width="160" alt="MicroLendar screenshot"><br><b>MicroLendar</b><br><sub>Calendar</sub></td>
-    <td align="center" width="20%"><img src="figures/readme/environments/microscholar.jpg" width="160" alt="MicroScholar screenshot"><br><b>MicroScholar</b><br><sub>Academic search</sub></td>
-  </tr>
-</table>
-
-</details>
+<p align="center">
+  <img src="figures/readme/environments.webp" width="100%" alt="All ten SentinelBench environments: MicroMail, MicroChat, MicroHub, MicroLendar, MicroHood, MicroDin, MicroGram, MicroTube, MicroFy and MicroScholar">
+</p>
 
 <details>
 <summary><b>What each environment mimics, its surface, and its data</b></summary>
